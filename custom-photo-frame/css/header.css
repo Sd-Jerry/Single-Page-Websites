@@ -1,0 +1,292 @@
+/* ============ HEADER ============ */
+
+/* The wrapper itself is sticky (header.html is injected inside it) */
+#site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    min-height: 84px;
+    /* reserves space while header.html loads */
+}
+
+.site-header {
+    position: relative;
+    background: rgba(13, 11, 8, 0.82);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--gold-line);
+    transition: background 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+/* thin glowing gold line along the bottom edge */
+.site-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-2), transparent);
+    opacity: 0.55;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: 84px;
+    transition: height 0.35s var(--ease);
+}
+
+/* ---- Brand ---- */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.brand-icon {
+    height: 52px;
+    width: auto;
+    filter: drop-shadow(0 0 10px rgba(232, 201, 99, 0.25));
+    transition: height 0.35s var(--ease), transform 0.4s var(--ease);
+}
+
+.brand:hover .brand-icon {
+    transform: rotate(-4deg) scale(1.05);
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.brand-name {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.85rem;
+    letter-spacing: 0.01em;
+    background: var(--gold-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.brand-sub {
+    margin-top: 0.3rem;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.62em;
+    text-transform: uppercase;
+    color: var(--gold-2);
+    padding-left: 0.1rem;
+}
+
+/* ---- Navigation (desktop) ---- */
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-link {
+    position: relative;
+    display: inline-block;
+    padding: 0.4rem 0;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.3s var(--ease);
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--gold-grad);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--gold-3);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    transform: scaleX(1);
+}
+
+.nav-cta {
+    white-space: nowrap;
+}
+
+/* ---- Hamburger (hidden on desktop) ---- */
+.nav-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid var(--gold-line);
+    border-radius: 10px;
+}
+
+.nav-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--gold-2);
+    border-radius: 2px;
+    transition: transform 0.35s var(--ease), opacity 0.25s var(--ease);
+}
+
+.site-header.menu-open .nav-toggle span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.site-header.menu-open .nav-toggle span:nth-child(2) {
+    opacity: 0;
+}
+
+.site-header.menu-open .nav-toggle span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ---- After the page is scrolled (class added by main.js) ---- */
+.site-header.scrolled {
+    background: rgba(13, 11, 8, 0.94);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
+}
+
+.site-header.scrolled .header-inner {
+    height: 68px;
+}
+
+.site-header.scrolled .brand-icon {
+    height: 42px;
+}
+
+
+/* ================= RESPONSIVE (header only) ================= */
+
+/* Smaller laptops: tighten spacing */
+@media (max-width: 1280px) {
+    .main-nav {
+        gap: 1.4rem;
+    }
+
+    .nav-list {
+        gap: 1.2rem;
+    }
+}
+
+/* Tablet and below: hamburger menu */
+@media (max-width: 1100px) {
+    .nav-toggle {
+        display: flex;
+    }
+
+    .main-nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0 1.5rem;
+        background: #0d0b08;
+        border-bottom: 1px solid var(--gold-line);
+        max-height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        transition: max-height 0.45s var(--ease), padding 0.35s var(--ease), visibility 0.45s;
+    }
+
+    .site-header.menu-open .main-nav {
+        max-height: calc(100vh - 70px);
+        padding: 0.5rem 1.5rem 1.75rem;
+        overflow-y: auto;
+        visibility: visible;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .nav-link {
+        display: block;
+        padding: 1rem 0;
+        font-size: 0.85rem;
+        border-bottom: 1px solid rgba(214, 174, 70, 0.1);
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+
+    .nav-link.active {
+        color: var(--gold-2);
+    }
+
+    .nav-cta {
+        margin-top: 1.4rem;
+        text-align: center;
+        padding: 1rem 1.7rem;
+    }
+}
+
+/* Phones */
+@media (max-width: 576px) {
+    #site-header {
+        min-height: 72px;
+    }
+
+    .header-inner {
+        height: 72px;
+        gap: 1rem;
+    }
+
+    .site-header.scrolled .header-inner {
+        height: 62px;
+    }
+
+    .brand-icon {
+        height: 40px;
+    }
+
+    .site-header.scrolled .brand-icon {
+        height: 34px;
+    }
+
+    .brand-name {
+        font-size: 1.4rem;
+    }
+
+    .brand-sub {
+        font-size: 0.52rem;
+        letter-spacing: 0.55em;
+    }
+}

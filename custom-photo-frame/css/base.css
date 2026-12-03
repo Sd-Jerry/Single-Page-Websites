@@ -1,0 +1,116 @@
+/* ============ BASE: variables, reset, shared styles ============ */
+:root {
+    /* Colors */
+    --bg: #0d0b08;
+    --bg-soft: #16130e;
+    --cream: #f6efe0;
+    --muted: #b9ae96;
+    --red: #c8102e;
+    --gold-1: #a67c1f;
+    --gold-2: #e8c963;
+    --gold-3: #f9e7a0;
+    --gold-line: rgba(214, 174, 70, 0.22);
+    --gold-grad: linear-gradient(135deg, #a67c1f 0%, #e8c963 42%, #f9e7a0 58%, #c9a227 100%);
+
+    /* Fonts */
+    --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --font-body: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+
+    /* Layout */
+    --container: 1240px;
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--cream);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+    border: 0;
+    background: none;
+    color: inherit;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* Shared gold button */
+.btn-gold {
+    display: inline-block;
+    padding: 0.8rem 1.7rem;
+    border-radius: 999px;
+    background: var(--gold-grad);
+    background-size: 160% 100%;
+    color: #1a1305;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    box-shadow: 0 6px 22px rgba(201, 162, 39, 0.28);
+    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), background-position 0.5s var(--ease);
+}
+
+.btn-gold:hover {
+    transform: translateY(-2px);
+    background-position: 100% 0;
+    box-shadow: 0 10px 30px rgba(232, 201, 99, 0.42);
+}
+
+/* Accessibility */
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -60px;
+    z-index: 2000;
+    background: var(--gold-2);
+    color: #1a1305;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+:focus-visible {
+    outline: 2px solid var(--gold-2);
+    outline-offset: 3px;
+}
