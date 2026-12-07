@@ -7,6 +7,7 @@
         "Ankit",
         "Ankita",
         "Arjun",
+        "autoheight",
         "Behaviour",
         "Bengaluru",
         "Bhatt",
@@ -42,6 +43,7 @@
         "Karnataka",
         "Katha",
         "Kavya",
+        "Kharlampidi",
         "Kulkarni",
         "Kunal",
         "lehenga",
@@ -102,5 +104,6 @@
         "xmark",
         "शानदार",
         "सुविधा"
-    ]
+    ],
+    "liveServer.settings.port": 5501
 }

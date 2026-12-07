@@ -48,3 +48,56 @@ function highlightActiveLink(nav) {
 
     sections.forEach((s) => observer.observe(s));
 }
+
+/* ============ HOME HERO SLIDER (Swiper.js) ============ */
+(function () {
+    const slider = document.querySelector('.hero-swiper');
+    if (typeof Swiper === 'undefined') {
+        console.error('Hero slider: Swiper was not loaded. Check the vendor/swiper path in index.html.');
+        return;
+    }
+
+    const hero = slider.closest('.hero');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const AUTOPLAY_DELAY = 5500; // milliseconds per slide
+
+    const currentEl = hero.querySelector('.hero-current');
+    const totalEl = hero.querySelector('.hero-total');
+    const total = slider.querySelectorAll('.swiper-slide').length; // count BEFORE Swiper adds loop clones
+    const pad = (n) => String(n).padStart(2, '0');
+
+    if (totalEl) totalEl.textContent = '/ ' + pad(total);
+    hero.style.setProperty('--hero-delay', AUTOPLAY_DELAY + 'ms'); // progress bar length = slide time
+
+    // Hide the text first, then let Swiper start so the first slide animates in
+    hero.classList.add('is-ready');
+    void hero.offsetWidth; // force the browser to apply the hidden state first
+
+    new Swiper(slider, {
+        loop: true,
+        speed: 1100,
+        effect: 'fade',
+        fadeEffect: { crossFade: true },
+        grabCursor: true,
+        keyboard: { enabled: true },
+        autoplay: reduceMotion ? false : {
+            delay: AUTOPLAY_DELAY,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+        },
+        navigation: { prevEl: '.hero-prev', nextEl: '.hero-next' },
+        pagination: {
+            el: '.hero-pagination',
+            clickable: true,
+            bulletClass: 'hero-bullet',
+            bulletActiveClass: 'hero-bullet-active',
+            renderBullet: (index, className) =>
+                '<button type="button" class="' + className + '" aria-label="Go to slide ' + (index + 1) + '"><span></span></button>',
+        },
+        on: {
+            init: (swiper) => { if (currentEl) currentEl.textContent = pad(swiper.realIndex + 1); },
+            slideChange: (swiper) => { if (currentEl) currentEl.textContent = pad(swiper.realIndex + 1); },
+        },
+    });
+})();
+

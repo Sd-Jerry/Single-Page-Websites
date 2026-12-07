@@ -1,0 +1,182 @@
+/* ============ MOBILE / TABLET RULES FOR THE HOME PAGE ONLY ============
+   Breakpoints: 992px (tablet) and 576px (phone). Header rules live in header.css. */
+
+/* ---------------- TABLET ---------------- */
+@media (max-width: 992px) {
+
+    /* Hero */
+    .hero-swiper {
+        max-height: 780px;
+        min-height: 540px;
+    }
+
+    .hero-overlay {
+        background:
+            linear-gradient(90deg, rgba(13, 11, 8, 0.94) 0%, rgba(13, 11, 8, 0.8) 50%, rgba(13, 11, 8, 0.3) 100%),
+            linear-gradient(0deg, rgba(13, 11, 8, 0.7) 0%, rgba(13, 11, 8, 0) 28%);
+    }
+
+    .hero-content {
+        max-width: 540px;
+    }
+
+    .hero-bg {
+        object-position: 70% center;
+    }
+
+    .hero-arrow {
+        width: 44px;
+        height: 44px;
+    }
+
+    /* Features strip: 2 x 2 */
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .feature {
+        padding: 1.3rem 1rem;
+    }
+
+    .feature:first-child {
+        padding-left: 1rem;
+        border-left: 1px solid var(--gold-line);
+    }
+
+    .feature:nth-child(odd) {
+        border-left: 0;
+        padding-left: 0;
+    }
+
+    .feature:nth-child(n+3) {
+        border-top: 1px solid var(--gold-line);
+    }
+}
+
+/* ---------------- PHONE ---------------- */
+@media (max-width: 576px) {
+
+    /* Hero */
+    .hero-swiper::before {
+        display: none;
+    }
+
+    .hero-swiper {
+        height: calc(100vh - 72px);
+        height: calc(100svh - 72px);
+        min-height: 580px;
+        max-height: 760px;
+    }
+
+    .hero-slide {
+        align-items: flex-end;
+    }
+
+    .hero-bg {
+        object-position: 76% center;
+    }
+
+    .hero-overlay {
+        background:
+            linear-gradient(0deg, rgba(13, 11, 8, 0.97) 0%, rgba(13, 11, 8, 0.88) 42%, rgba(13, 11, 8, 0.35) 72%, rgba(13, 11, 8, 0.1) 100%);
+    }
+
+    .hero-content {
+        max-width: 100%;
+        padding-bottom: 5.6rem;
+    }
+
+    .hero-eyebrow {
+        font-size: 0.66rem;
+        letter-spacing: 0.26em;
+        margin-bottom: 1rem;
+    }
+
+    .hero-eyebrow::before {
+        width: 30px;
+    }
+
+    .hero-title {
+        font-size: clamp(2rem, 9.4vw, 2.5rem);
+        margin-bottom: 1rem;
+    }
+
+    .hero-text {
+        font-size: 0.92rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+        gap: 0.7rem;
+    }
+
+    .hero-actions .btn-gold,
+    .hero-actions .btn-outline {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 0.95rem 1.2rem;
+    }
+
+    .hero-controls {
+        bottom: 1.3rem;
+    }
+
+    .hero-arrows {
+        display: none;
+    }
+
+    /* swipe instead */
+    .hero-bullet {
+        width: 38px;
+    }
+
+    .hero-current {
+        font-size: 1.35rem;
+    }
+
+    /* Features strip: compact 2 x 2 */
+    .feature {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.7rem;
+        padding: 1.2rem 0.9rem;
+    }
+
+    .feature:nth-child(odd) {
+        padding-left: 0;
+    }
+
+    .feature-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .feature h3 {
+        font-size: 0.74rem;
+        letter-spacing: 0.1em;
+    }
+
+    .feature p {
+        font-size: 0.74rem;
+    }
+}
+
+/* ---------------- PHONES TURNED SIDEWAYS (short screens) ---------------- */
+@media (max-height: 520px) and (orientation: landscape) {
+    .hero-swiper {
+        min-height: 440px;
+    }
+
+    .hero-text {
+        display: none;
+    }
+
+    .hero-title {
+        font-size: clamp(1.7rem, 4.6vw, 2.4rem);
+        margin-bottom: 1rem;
+    }
+
+    .hero-content {
+        padding-bottom: 4rem;
+    }
+}
