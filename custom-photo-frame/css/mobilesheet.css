@@ -1,5 +1,12 @@
-/* ============ MOBILE / TABLET RULES FOR THE HOME PAGE ONLY ============
-   Breakpoints: 992px (tablet) and 576px (phone). Header rules live in header.css. */
+/* ============ MOBILE / TABLET RULES FOR THE HOME PAGE ONLY ============ */
+
+@media (max-width: 1100px) {
+
+    /* About Us */
+    .about-grid {
+        gap: 3.5rem;
+    }
+}
 
 /* ---------------- TABLET ---------------- */
 @media (max-width: 992px) {
@@ -50,6 +57,25 @@
 
     .feature:nth-child(n+3) {
         border-top: 1px solid var(--gold-line);
+    }
+
+    /* About Us */
+    .about {
+        padding: 5.5rem 0;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 4.5rem;
+    }
+
+    .about-media {
+        max-width: 520px;
+        margin: 0 auto;
+    }
+
+    .about-text {
+        max-width: 100%;
     }
 }
 
@@ -158,6 +184,113 @@
 
     .feature p {
         font-size: 0.74rem;
+    }
+
+    .about {
+        padding: 4.2rem 0;
+    }
+
+    .about-grid {
+        gap: 3.6rem;
+    }
+
+    .about-media {
+        padding-bottom: 2.6rem;
+    }
+
+    .about-media::before {
+        top: -14px;
+        left: -10px;
+    }
+
+    .about-frame-main {
+        width: 80%;
+    }
+
+    .about-frame-small {
+        width: 46%;
+    }
+
+    .about-badge {
+        width: 92px;
+        height: 92px;
+        top: -22px;
+        right: 0;
+    }
+
+    .badge-ring text {
+        font-size: 10px;
+    }
+
+    .badge-heart {
+        width: 22px;
+        height: 22px;
+    }
+
+    .about-float {
+        left: -0.4rem;
+        bottom: 16%;
+        padding: 0.7rem 0.9rem;
+        gap: 0.65rem;
+    }
+
+    .about-float-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .about-float-icon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .about-float strong {
+        font-size: 0.78rem;
+    }
+
+    .about-float span:not(.about-float-icon) {
+        font-size: 0.68rem;
+    }
+
+    .about-text {
+        font-size: 0.95rem;
+        line-height: 1.75;
+    }
+
+    .about-features {
+        margin: 1.4rem 0 1.6rem;
+        gap: 1rem;
+    }
+
+    .about-stat {
+        padding: 0 0.7rem;
+    }
+
+    .about-stat strong {
+        font-size: 1.45rem;
+    }
+
+    .about-stat .about-stat-text {
+        font-size: 1.1rem;
+    }
+
+    .about-stat>span {
+        font-size: 0.62rem;
+        letter-spacing: 0.06em;
+    }
+
+    .about-cta {
+        gap: 1rem;
+    }
+
+    .about-cta .btn-gold {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .about-sign {
+        width: 100%;
+        text-align: center;
     }
 }
 

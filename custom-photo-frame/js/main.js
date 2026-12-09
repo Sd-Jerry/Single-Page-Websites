@@ -101,3 +101,48 @@ function highlightActiveLink(nav) {
     });
 })();
 
+/* ============ ABOUT US JS ============ */
+/* ===== SCROLL REVEAL + NUMBER COUNTERS (home sections) ===== */
+(function () {
+  const revealItems = document.querySelectorAll('.reveal');
+  const counters = document.querySelectorAll('[data-count]');
+  if (!revealItems.length && !counters.length) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!('IntersectionObserver' in window) || reduceMotion) return; // everything stays visible
+
+  // count a number up from 0 (the final number is already written in the HTML)
+  const runCount = (el) => {
+    const target = Number(el.dataset.count);
+    const suffix = el.dataset.suffix || '';
+    const duration = 1800;
+    const start = performance.now();
+    const tick = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);           // slows down at the end
+      el.textContent = Math.round(target * eased) + suffix;
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  document.documentElement.classList.add('reveal-ready');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('in-view');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+  revealItems.forEach((el) => observer.observe(el));
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      runCount(entry.target);
+      counterObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.6 });
+  counters.forEach((el) => counterObserver.observe(el));
+})();
