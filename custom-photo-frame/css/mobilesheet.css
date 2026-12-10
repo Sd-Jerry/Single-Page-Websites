@@ -6,6 +6,12 @@
     .about-grid {
         gap: 3.5rem;
     }
+
+    /* Our Services */
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.4rem;
+    }
 }
 
 /* ---------------- TABLET ---------------- */
@@ -76,6 +82,22 @@
 
     .about-text {
         max-width: 100%;
+    }
+
+    /* Our Services */
+    .services {
+        padding: 5.5rem 0;
+    }
+
+    .section-head {
+        margin-bottom: 2.8rem;
+    }
+
+    .services-cta {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 2rem;
+        gap: 1.6rem;
     }
 }
 
@@ -290,6 +312,73 @@
 
     .about-sign {
         width: 100%;
+        text-align: center;
+    }
+
+    /* Our Services */
+    .services {
+        padding: 4.2rem 0;
+    }
+
+    .section-head {
+        margin-bottom: 2.2rem;
+    }
+
+    .section-sub {
+        font-size: 0.95rem;
+    }
+
+    .service-perks {
+        gap: 0.6rem;
+        margin-top: 1.4rem;
+    }
+
+    .service-perks li {
+        padding: 0.5rem 0.9rem;
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 1.3rem;
+    }
+
+    .service-visual {
+        height: 150px;
+    }
+
+    .service-icon {
+        width: 70px;
+        height: 70px;
+    }
+
+    .service-body {
+        padding: 1.5rem 1.3rem 1.4rem;
+    }
+
+    .service-card:hover {
+        transform: none;
+    }
+
+    /* no jumpy hover on touch screens */
+    .services-cta {
+        margin-top: 2.6rem;
+        padding: 1.6rem 1.3rem;
+    }
+
+    .services-cta h3 {
+        font-size: 1.25rem;
+    }
+
+    .services-cta-actions {
+        width: 100%;
+    }
+
+    .services-cta-actions .btn-gold,
+    .services-cta-actions .btn-outline {
+        flex: 1 1 100%;
+        justify-content: center;
         text-align: center;
     }
 }

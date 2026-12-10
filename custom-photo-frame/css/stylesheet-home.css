@@ -350,7 +350,7 @@
     }
 }
 
- /* ============ ABOUT US SECTIONS ============ */
+/* ============ ABOUT US SECTIONS ============ */
 .section-tag {
     display: inline-flex;
     align-items: center;
@@ -731,5 +731,313 @@
         opacity: 1;
         transform: none;
         transition: none;
+    }
+}
+
+/* ---------- 3. OUR SERVICES ---------- */
+/* centered heading, reused by Products, Testimonials, FAQ... */
+.section-head {
+    max-width: 760px;
+    margin: 0 auto 3.5rem;
+    text-align: center;
+}
+
+.section-head .section-tag {
+    justify-content: center;
+}
+
+.section-head .section-tag::after {
+    content: "";
+    width: 46px;
+    height: 1px;
+    background: var(--gold-grad);
+}
+
+.section-sub {
+    max-width: 620px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: #cfc5ae;
+}
+
+.services {
+    position: relative;
+    overflow: hidden;
+    padding: 7rem 0;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(201, 162, 39, 0.12), transparent 55%),
+        linear-gradient(180deg, var(--bg-soft) 0%, var(--bg) 100%);
+    border-top: 1px solid var(--gold-line);
+}
+
+.services::before {
+    /* faint dotted texture */
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(232, 201, 99, 0.09) 1px, transparent 1px);
+    background-size: 30px 30px;
+    -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%);
+    mask-image: linear-gradient(180deg, #000, transparent 70%);
+}
+
+.services>.container {
+    position: relative;
+}
+
+/* three small perks under the heading */
+.service-perks {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1.8rem;
+}
+
+.service-perks li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid var(--gold-line);
+    border-radius: 999px;
+    background: rgba(232, 201, 99, 0.05);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-3);
+}
+
+.service-perks svg {
+    width: 16px;
+    height: 16px;
+    color: var(--gold-2);
+}
+
+/* cards */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.6rem;
+    align-items: stretch;
+}
+
+.service-item {
+    display: flex;
+}
+
+.service-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border-radius: 18px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #1b170f 0%, #120f0a 100%);
+    border: 1px solid var(--gold-line);
+    transition: transform 0.45s var(--ease), border-color 0.45s var(--ease), box-shadow 0.45s var(--ease);
+}
+
+.service-card:hover,
+.service-card:focus-within {
+    transform: translateY(-10px);
+    border-color: rgba(232, 201, 99, 0.6);
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(201, 162, 39, 0.14);
+}
+
+.service-card.is-featured {
+    border-color: rgba(232, 201, 99, 0.45);
+}
+
+.service-visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 178px;
+    border-bottom: 1px solid var(--gold-line);
+    background:
+        radial-gradient(circle at 50% 62%, rgba(232, 201, 99, 0.24), transparent 62%),
+        linear-gradient(180deg, #211b11, #16120c);
+}
+
+.service-num {
+    position: absolute;
+    left: 1.2rem;
+    top: 0.8rem;
+    font-family: var(--font-heading);
+    font-size: 2.7rem;
+    font-weight: 700;
+    line-height: 1;
+    color: rgba(232, 201, 99, 0.17);
+}
+
+.service-tag {
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    padding: 0.38rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--gold-3);
+    border: 1px solid rgba(232, 201, 99, 0.5);
+    background: rgba(13, 11, 8, 0.6);
+}
+
+.is-featured .service-tag {
+    color: #1a1305;
+    border-color: transparent;
+    background: var(--gold-grad);
+    box-shadow: 0 4px 16px rgba(201, 162, 39, 0.35);
+}
+
+.service-icon {
+    width: 84px;
+    height: 84px;
+    color: var(--gold-2);
+    margin-top: 0.8rem;
+    filter: drop-shadow(0 0 14px rgba(232, 201, 99, 0.4));
+    transition: transform 0.5s var(--ease);
+}
+
+.service-card:hover .service-icon {
+    transform: scale(1.1) rotate(-4deg);
+}
+
+.service-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.7rem 1.5rem 1.6rem;
+}
+
+.service-body h3 {
+    margin-bottom: 0.7rem;
+    font-family: var(--font-heading);
+    font-size: 1.32rem;
+    line-height: 1.3;
+    color: #fff8e8;
+}
+
+.service-hook {
+    margin-bottom: 1.3rem;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--muted);
+}
+
+.service-points {
+    display: grid;
+    gap: 0.65rem;
+    margin-bottom: 1.6rem;
+}
+
+.service-points li {
+    position: relative;
+    padding-left: 1.7rem;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: var(--cream);
+}
+
+.service-points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    border: 1px solid var(--gold-line);
+    background: rgba(232, 201, 99, 0.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e8c963' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 62% no-repeat;
+}
+
+.service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: auto;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--gold-line);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-2);
+    transition: color 0.3s var(--ease), gap 0.3s var(--ease);
+}
+
+.service-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+/* makes the whole card clickable */
+.service-link svg {
+    width: 17px;
+    height: 17px;
+}
+
+.service-card:hover .service-link {
+    color: var(--gold-3);
+    gap: 0.95rem;
+}
+
+/* bottom call-to-action bar */
+.services-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-top: 3.8rem;
+    padding: 2.2rem 2.6rem;
+    border-radius: 20px;
+    border: 1px solid rgba(232, 201, 99, 0.4);
+    background:
+        radial-gradient(ellipse at 0% 50%, rgba(232, 201, 99, 0.16), transparent 60%),
+        linear-gradient(135deg, #1d1810, #120f0a);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+.services-cta h3 {
+    margin-bottom: 0.4rem;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: #fff8e8;
+}
+
+.services-cta p {
+    max-width: 520px;
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+.services-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    flex-shrink: 0;
+}
+
+.services-cta-actions .btn-gold,
+.services-cta-actions .btn-outline {
+    padding: 1.05rem 2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .service-card,
+    .service-icon {
+        transition: none;
+    }
+
+    .service-card:hover {
+        transform: none;
     }
 }
