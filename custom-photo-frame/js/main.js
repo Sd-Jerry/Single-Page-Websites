@@ -104,45 +104,84 @@ function highlightActiveLink(nav) {
 /* ============ ABOUT US JS ============ */
 /* ===== SCROLL REVEAL + NUMBER COUNTERS (home sections) ===== */
 (function () {
-  const revealItems = document.querySelectorAll('.reveal');
-  const counters = document.querySelectorAll('[data-count]');
-  if (!revealItems.length && !counters.length) return;
+    const revealItems = document.querySelectorAll('.reveal');
+    const counters = document.querySelectorAll('[data-count]');
+    if (!revealItems.length && !counters.length) return;
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!('IntersectionObserver' in window) || reduceMotion) return; // everything stays visible
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!('IntersectionObserver' in window) || reduceMotion) return; // everything stays visible
 
-  // count a number up from 0 (the final number is already written in the HTML)
-  const runCount = (el) => {
-    const target = Number(el.dataset.count);
-    const suffix = el.dataset.suffix || '';
-    const duration = 1800;
-    const start = performance.now();
-    const tick = (now) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);           // slows down at the end
-      el.textContent = Math.round(target * eased) + suffix;
-      if (progress < 1) requestAnimationFrame(tick);
+    // count a number up from 0 (the final number is already written in the HTML)
+    const runCount = (el) => {
+        const target = Number(el.dataset.count);
+        const suffix = el.dataset.suffix || '';
+        const duration = 1800;
+        const start = performance.now();
+        const tick = (now) => {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);           // slows down at the end
+            el.textContent = Math.round(target * eased) + suffix;
+            if (progress < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
     };
-    requestAnimationFrame(tick);
-  };
 
-  document.documentElement.classList.add('reveal-ready');
+    document.documentElement.classList.add('reveal-ready');
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('in-view');
-      observer.unobserve(entry.target);
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('in-view');
+            observer.unobserve(entry.target);
+        });
+    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+    revealItems.forEach((el) => observer.observe(el));
+
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            runCount(entry.target);
+            counterObserver.unobserve(entry.target);
+        });
+    }, { threshold: 0.6 });
+    counters.forEach((el) => counterObserver.observe(el));
+})();
+
+/* ===== PRODUCTS: FILTER BUTTONS ===== */
+(function () {
+    const bar = document.querySelector('.product-filters');
+    if (!bar) return;                                   // not the Home page
+
+    const buttons = [...bar.querySelectorAll('.filter-btn')];
+    const items = [...document.querySelectorAll('.product-item')];
+    const countEl = document.querySelector('.product-count strong');
+
+    buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const filter = btn.dataset.filter;
+
+            // highlight the chosen chip
+            buttons.forEach((b) => {
+                const on = b === btn;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-pressed', String(on));
+            });
+
+            // show only the frames that belong to the chosen group
+            let shown = 0;
+            items.forEach((item) => {
+                const match = filter === 'all' || item.dataset.cats.split(' ').includes(filter);
+                item.hidden = !match;
+                if (match) {
+                    shown++;
+                    const card = item.querySelector('.product-card');
+                    card.style.animation = 'none';              // restart the little entrance animation
+                    void card.offsetWidth;
+                    card.style.animation = '';
+                    item.classList.add('in-view');              // make sure it is visible right away
+                }
+            });
+            if (countEl) countEl.textContent = shown;
+        });
     });
-  }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
-  revealItems.forEach((el) => observer.observe(el));
-
-  const counterObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      runCount(entry.target);
-      counterObserver.unobserve(entry.target);
-    });
-  }, { threshold: 0.6 });
-  counters.forEach((el) => counterObserver.observe(el));
 })();

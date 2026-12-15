@@ -1,4 +1,13 @@
 /* ============ MOBILE / TABLET RULES FOR THE HOME PAGE ONLY ============ */
+@media (max-width: 1200px) {
+
+    /* Our Product */
+    .product-item {
+        flex-basis: calc((100% - 2 * var(--pgap)) / 3);
+    }
+
+    /* 3 per row */
+}
 
 @media (max-width: 1100px) {
 
@@ -98,6 +107,20 @@
         align-items: flex-start;
         padding: 2rem;
         gap: 1.6rem;
+    }
+
+    /* Our Product */
+    .products {
+        padding: 5.5rem 0;
+    }
+
+    .product-item {
+        flex-basis: calc((100% - var(--pgap)) / 2);
+    }
+
+    /* 2 per row */
+    .products-grid {
+        --pgap: 1.4rem;
     }
 }
 
@@ -377,6 +400,68 @@
 
     .services-cta-actions .btn-gold,
     .services-cta-actions .btn-outline {
+        flex: 1 1 100%;
+        justify-content: center;
+        text-align: center;
+    }
+
+    /* Our Product */
+    .products {
+        padding: 4.2rem 0;
+    }
+
+    .product-item {
+        flex-basis: 100%;
+    }
+
+    /* 1 per row */
+    .products-grid {
+        --pgap: 1.3rem;
+    }
+
+    /* filter chips become a swipeable row */
+    .product-filters {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 0.55rem;
+        margin: 0 -1.5rem 1.2rem;
+        padding: 0.2rem 1.5rem 0.6rem;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .product-filters::-webkit-scrollbar {
+        display: none;
+    }
+
+    .filter-btn {
+        flex-shrink: 0;
+        padding: 0.65rem 1.1rem;
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        white-space: nowrap;
+    }
+
+    .product-count {
+        margin-bottom: 1.8rem;
+    }
+
+    .product-card:hover {
+        transform: none;
+    }
+
+    /* no jumpy hover on touch */
+    .product-body {
+        padding: 1.3rem 1.2rem 1.3rem;
+    }
+
+    .products-foot {
+        margin-top: 2.6rem;
+    }
+
+    .products-foot-actions .btn-gold,
+    .products-foot-actions .btn-outline {
         flex: 1 1 100%;
         justify-content: center;
         text-align: center;
