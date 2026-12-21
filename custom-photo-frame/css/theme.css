@@ -1,0 +1,193 @@
+/* ==========================================================================
+   THEME: alternating DARK / LIGHT sections
+   --------------------------------------------------------------------------
+   Every section is DARK by default (black + gold, set in base.css).
+   Add the class  theme-light  to a <section> to turn that section LIGHT (cream + gold).
+
+   SECTION ORDER (dark - light - dark ...):
+     Header ........ dark (always)
+     Hero .......... dark
+     About ......... LIGHT
+     Services ...... dark
+     Products ...... LIGHT
+     Customize ..... dark      (coming soon)
+     Testimonials .. LIGHT     (coming soon)
+     FAQ ........... dark      (coming soon)
+     Contact ....... LIGHT     (coming soon)
+     Footer ........ dark      (coming soon)
+
+   Load this file AFTER your home style sheet and BEFORE mobile sheet.css.
+   To go back to the all-dark site, just remove the "theme-light" classes.
+   ========================================================================== */
+
+/* ---------- 1. Light colour tokens (everything inside a light section uses these) ---------- */
+.theme-light {
+  --bg: #faf6ee;
+  --bg-soft: #f2eadb;
+  --cream: #231c11;
+  /* main text colour */
+  --muted: #6b5f4a;
+  /* secondary text */
+  --gold-1: #8a6212;
+  --gold-2: #8a6612;
+  /* darker gold: readable on cream */
+  --gold-3: #7a5710;
+  --gold-line: rgba(138, 102, 18, 0.26);
+  --gold-grad-text: linear-gradient(135deg, #7d5a10 0%, #b8902a 50%, #8a6212 100%);
+  --heading: #1c160c;
+  --body-text: #4d4333;
+  color: var(--body-text);
+}
+
+/* ---------- 2. Shared pieces inside light sections ---------- */
+.theme-light .section-title {
+  color: var(--heading);
+  text-shadow: none;
+}
+
+.theme-light .section-title em,
+.theme-light .about-stat strong,
+.theme-light .price-box strong {
+  background: var(--gold-grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.theme-light .section-tag {
+  color: var(--gold-2);
+}
+
+.theme-light .section-tag::before,
+.theme-light .section-tag::after {
+  background: var(--gold-grad-text);
+}
+
+.theme-light .section-sub,
+.theme-light .about-text {
+  color: var(--body-text);
+}
+
+.theme-light .btn-gold {
+  box-shadow: 0 8px 22px rgba(138, 102, 18, 0.3);
+}
+
+.theme-light .btn-gold:hover {
+  box-shadow: 0 12px 30px rgba(138, 102, 18, 0.42);
+}
+
+.theme-light .btn-outline {
+  color: var(--gold-3);
+  border-color: rgba(138, 102, 18, 0.55);
+}
+
+.theme-light .btn-outline:hover {
+  background: rgba(138, 102, 18, 0.09);
+  border-color: var(--gold-2);
+}
+
+/* ---------- 3. ABOUT (light) ---------- */
+.about.theme-light {
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(201, 162, 39, 0.16), transparent 55%),
+    radial-gradient(ellipse at 92% 88%, rgba(200, 16, 46, 0.05), transparent 50%),
+    var(--bg);
+}
+
+.theme-light .gold-frame {
+  box-shadow: 0 26px 55px rgba(70, 48, 10, 0.28);
+}
+
+.theme-light .about-media::before {
+  border-color: rgba(138, 102, 18, 0.4);
+}
+
+.theme-light .about-badge {
+  background: #ffffff;
+  border-color: var(--gold-line);
+  box-shadow: 0 12px 30px rgba(70, 48, 10, 0.22);
+}
+
+.theme-light .about-float {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: var(--gold-line);
+  box-shadow: 0 18px 40px rgba(70, 48, 10, 0.22);
+}
+
+.theme-light .about-feature-icon {
+  background: rgba(138, 102, 18, 0.08);
+}
+
+/* ---------- 4. PRODUCTS (light) ---------- */
+.products.theme-light {
+  background:
+    radial-gradient(ellipse at 88% 4%, rgba(201, 162, 39, 0.16), transparent 50%),
+    radial-gradient(ellipse at 6% 96%, rgba(200, 16, 46, 0.05), transparent 45%),
+    var(--bg);
+  border-top-color: var(--gold-line);
+}
+
+.theme-light .filter-btn {
+  background: #ffffff;
+  border-color: var(--gold-line);
+  color: var(--muted);
+}
+
+.theme-light .filter-btn:hover {
+  color: var(--gold-3);
+  border-color: rgba(138, 102, 18, 0.55);
+}
+
+.theme-light .filter-btn.active {
+  color: #1a1305;
+  border-color: transparent;
+  background: var(--gold-grad);
+  box-shadow: 0 6px 20px rgba(138, 102, 18, 0.32);
+}
+
+.theme-light .product-card {
+  background: #ffffff;
+  border-color: rgba(138, 102, 18, 0.2);
+  box-shadow: 0 14px 36px rgba(70, 48, 10, 0.1);
+}
+
+.theme-light .product-card:hover,
+.theme-light .product-card:focus-within {
+  border-color: rgba(138, 102, 18, 0.55);
+  box-shadow: 0 26px 56px rgba(70, 48, 10, 0.22), 0 0 0 1px rgba(201, 162, 39, 0.18);
+}
+
+.theme-light .product-media::after {
+  background: none;
+}
+
+.theme-light .product-name {
+  color: var(--heading);
+}
+
+.theme-light .product-tag {
+  color: var(--gold-3);
+  background: rgba(201, 162, 39, 0.12);
+  border-color: rgba(138, 102, 18, 0.4);
+}
+
+.theme-light .product-tag.is-top {
+  color: #1a1305;
+  border-color: transparent;
+  background: var(--gold-grad);
+  box-shadow: 0 4px 14px rgba(138, 102, 18, 0.35);
+}
+
+.theme-light .price-box {
+  background: #fbf6e9;
+  border-color: var(--gold-line);
+}
+
+/* ---------- 5. Keep the header deep black above light sections ---------- */
+.site-header {
+  background: rgba(13, 11, 8, 0.95);
+}
+
+.site-header.scrolled {
+  background: rgba(13, 11, 8, 0.98);
+}
