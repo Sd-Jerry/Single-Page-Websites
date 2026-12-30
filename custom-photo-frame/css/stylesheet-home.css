@@ -1,4 +1,95 @@
-/* ============ HOME SECTIONS ============
+/* ==========================================================================
+   THEME TOKENS  (dark by default, light when a section has class "theme-light")
+   Home page order:  Hero dark | About LIGHT | Services dark | Products LIGHT
+                     Customize dark | Testimonials LIGHT | FAQ dark | Contact LIGHT | Footer dark
+   To make any section light, add  class="... theme-light"  to its <section>.
+   ========================================================================== */
+:root {
+    --heading: #fff8e8;
+    --body-text: #cfc5ae;
+    --gold-grad-text: var(--gold-grad);
+    --surface: linear-gradient(180deg, #1b170f 0%, #120f0a 100%);
+    /* card background */
+    --surface-solid: #0d0b08;
+    --glass: rgba(13, 11, 8, 0.85);
+    --glow-gold: rgba(201, 162, 39, 0.11);
+    --glow-red: rgba(200, 16, 46, 0.06);
+    --shadow-photo: 0 28px 60px rgba(0, 0, 0, 0.55);
+    --shadow-pop: 0 16px 40px rgba(0, 0, 0, 0.5);
+    --shadow-card: none;
+    --shadow-card-hover: 0 26px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(201, 162, 39, 0.14);
+    --outline-frame: rgba(232, 201, 99, 0.35);
+    --icon-bg: rgba(232, 201, 99, 0.06);
+    --chip-bg: rgba(232, 201, 99, 0.04);
+    --chip-hover: rgba(232, 201, 99, 0.55);
+    --chip-active-shadow: 0 6px 20px rgba(201, 162, 39, 0.3);
+    --card-border: var(--gold-line);
+    --hover-border: rgba(232, 201, 99, 0.6);
+    --media-fade: linear-gradient(180deg, transparent 75%, rgba(13, 11, 8, 0.16) 100%);
+    --tag-bg: rgba(232, 201, 99, 0.07);
+    --tag-border: rgba(232, 201, 99, 0.45);
+    --box-bg: rgba(232, 201, 99, 0.05);
+}
+
+.theme-light {
+    --bg: #faf6ee;
+    --bg-soft: #f2eadb;
+    --cream: #231c11;
+    /* main text */
+    --muted: #6b5f4a;
+    /* secondary text */
+    --gold-1: #8a6212;
+    --gold-2: #8a6612;
+    --gold-3: #7a5710;
+    /* darker golds: readable on cream */
+    --gold-line: rgba(138, 102, 18, 0.26);
+    --gold-grad-text: linear-gradient(135deg, #7d5a10 0%, #b8902a 50%, #8a6212 100%);
+    --heading: #1c160c;
+    --body-text: #4d4333;
+    --surface: #ffffff;
+    --surface-solid: #ffffff;
+    --glass: rgba(255, 255, 255, 0.92);
+    --glow-gold: rgba(201, 162, 39, 0.16);
+    --glow-red: rgba(200, 16, 46, 0.05);
+    --shadow-photo: 0 26px 55px rgba(70, 48, 10, 0.28);
+    --shadow-pop: 0 16px 38px rgba(70, 48, 10, 0.22);
+    --shadow-card: 0 14px 36px rgba(70, 48, 10, 0.1);
+    --shadow-card-hover: 0 26px 56px rgba(70, 48, 10, 0.22), 0 0 0 1px rgba(201, 162, 39, 0.18);
+    --outline-frame: rgba(138, 102, 18, 0.4);
+    --icon-bg: rgba(138, 102, 18, 0.08);
+    --chip-bg: #ffffff;
+    --chip-hover: rgba(138, 102, 18, 0.55);
+    --chip-active-shadow: 0 6px 20px rgba(138, 102, 18, 0.32);
+    --card-border: rgba(138, 102, 18, 0.2);
+    --hover-border: rgba(138, 102, 18, 0.55);
+    --media-fade: none;
+    --tag-bg: rgba(201, 162, 39, 0.12);
+    --tag-border: rgba(138, 102, 18, 0.4);
+    --box-bg: #fbf6e9;
+    color: var(--body-text);
+}
+
+/* shared buttons look slightly different on cream (their base styles live in base.css) */
+.theme-light .btn-gold {
+    box-shadow: 0 8px 22px rgba(138, 102, 18, 0.3);
+}
+
+.theme-light .btn-gold:hover {
+    box-shadow: 0 12px 30px rgba(138, 102, 18, 0.42);
+}
+
+.theme-light .btn-outline {
+    color: var(--gold-3);
+    border-color: rgba(138, 102, 18, 0.55);
+}
+
+.theme-light .btn-outline:hover {
+    background: rgba(138, 102, 18, 0.09);
+    border-color: var(--gold-2);
+}
+
+/* ============ HOME PAGE SECTIONS ============
+   Responsive rules for these sections are in mobile.css */
 
 /* ---------- 1. HERO ---------- */
 .hero {
@@ -350,7 +441,7 @@
     }
 }
 
-/* ============ ABOUT US SECTIONS ============ */
+/* ---------- SHARED SECTION STYLES (used by every home section) ---------- */
 .section-tag {
     display: inline-flex;
     align-items: center;
@@ -367,7 +458,7 @@
     content: "";
     width: 46px;
     height: 1px;
-    background: var(--gold-grad);
+    background: var(--gold-grad-text);
 }
 
 .section-title {
@@ -376,12 +467,12 @@
     font-weight: 700;
     font-size: clamp(1.9rem, 3.8vw, 3.1rem);
     line-height: 1.15;
-    color: #fff8e8;
+    color: var(--heading);
 }
 
 .section-title em {
     font-style: normal;
-    background: var(--gold-grad);
+    background: var(--gold-grad-text);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -409,7 +500,7 @@
 .gold-frame {
     padding: 9px;
     background: var(--gold-grad);
-    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+    box-shadow: var(--shadow-photo);
 }
 
 .gold-frame .mat {
@@ -442,8 +533,8 @@
     overflow: hidden;
     padding: 7rem 0;
     background:
-        radial-gradient(ellipse at 12% 18%, rgba(201, 162, 39, 0.1), transparent 55%),
-        radial-gradient(ellipse at 90% 85%, rgba(200, 16, 46, 0.06), transparent 50%),
+        radial-gradient(ellipse at 12% 18%, var(--glow-gold), transparent 55%),
+        radial-gradient(ellipse at 90% 85%, var(--glow-red), transparent 50%),
         var(--bg);
 }
 
@@ -470,7 +561,7 @@
     left: -22px;
     width: 76%;
     height: calc(100% - 7rem);
-    border: 1px solid rgba(232, 201, 99, 0.35);
+    border: 1px solid var(--outline-frame);
     pointer-events: none;
 }
 
@@ -511,9 +602,9 @@
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: var(--bg);
+    background: var(--surface-solid);
     border: 1px solid var(--gold-line);
-    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5);
+    box-shadow: var(--shadow-pop);
 }
 
 .badge-ring {
@@ -555,12 +646,12 @@
     align-items: center;
     gap: 0.9rem;
     padding: 0.95rem 1.3rem;
-    background: rgba(13, 11, 8, 0.85);
+    background: var(--glass);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     border: 1px solid var(--gold-line);
     border-radius: 14px;
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+    box-shadow: var(--shadow-pop);
     animation: floatCard 5s ease-in-out infinite alternate;
 }
 
@@ -607,7 +698,7 @@
     margin-bottom: 1rem;
     font-size: 1rem;
     line-height: 1.8;
-    color: #cfc5ae;
+    color: var(--body-text);
 }
 
 .about-features {
@@ -631,7 +722,7 @@
     border-radius: 12px;
     color: var(--gold-2);
     border: 1px solid var(--gold-line);
-    background: rgba(232, 201, 99, 0.06);
+    background: var(--icon-bg);
 }
 
 .about-feature-icon svg {
@@ -679,7 +770,7 @@
     font-size: 2.1rem;
     font-weight: 700;
     line-height: 1.15;
-    background: var(--gold-grad);
+    background: var(--gold-grad-text);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -750,7 +841,7 @@
     content: "";
     width: 46px;
     height: 1px;
-    background: var(--gold-grad);
+    background: var(--gold-grad-text);
 }
 
 .section-sub {
@@ -758,7 +849,7 @@
     margin: 0 auto;
     font-size: 1.05rem;
     line-height: 1.75;
-    color: #cfc5ae;
+    color: var(--body-text);
 }
 
 .services {
@@ -1048,8 +1139,8 @@
     overflow: hidden;
     padding: 7rem 0;
     background:
-        radial-gradient(ellipse at 88% 4%, rgba(201, 162, 39, 0.11), transparent 50%),
-        radial-gradient(ellipse at 6% 96%, rgba(200, 16, 46, 0.06), transparent 45%),
+        radial-gradient(ellipse at 88% 4%, var(--glow-gold), transparent 50%),
+        radial-gradient(ellipse at 6% 96%, var(--glow-red), transparent 45%),
         var(--bg);
     border-top: 1px solid var(--gold-line);
 }
@@ -1072,7 +1163,7 @@
     padding: 0.7rem 1.4rem;
     border-radius: 999px;
     border: 1px solid var(--gold-line);
-    background: rgba(232, 201, 99, 0.04);
+    background: var(--chip-bg);
     font-size: 0.74rem;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -1083,14 +1174,14 @@
 
 .filter-btn:hover {
     color: var(--gold-3);
-    border-color: rgba(232, 201, 99, 0.55);
+    border-color: var(--chip-hover);
 }
 
 .filter-btn.active {
     color: #1a1305;
     border-color: transparent;
     background: var(--gold-grad);
-    box-shadow: 0 6px 20px rgba(201, 162, 39, 0.3);
+    box-shadow: var(--chip-active-shadow);
 }
 
 .product-count {
@@ -1130,8 +1221,9 @@
     width: 100%;
     overflow: hidden;
     border-radius: 18px;
-    border: 1px solid var(--gold-line);
-    background: linear-gradient(180deg, #1b170f 0%, #120f0a 100%);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow-card);
+    background: var(--surface);
     transition: transform 0.45s var(--ease), border-color 0.45s var(--ease), box-shadow 0.45s var(--ease);
     animation: cardIn 0.6s var(--ease) both;
 }
@@ -1151,8 +1243,8 @@
 .product-card:hover,
 .product-card:focus-within {
     transform: translateY(-9px);
-    border-color: rgba(232, 201, 99, 0.6);
-    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(201, 162, 39, 0.14);
+    border-color: var(--hover-border);
+    box-shadow: var(--shadow-card-hover);
 }
 
 .product-media {
@@ -1179,7 +1271,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(180deg, transparent 75%, rgba(13, 11, 8, 0.16) 100%);
+    background: var(--media-fade);
 }
 
 .product-media::before {
@@ -1212,8 +1304,8 @@
     text-transform: uppercase;
     line-height: 1.3;
     color: var(--gold-3);
-    background: rgba(232, 201, 99, 0.07);
-    border: 1px solid rgba(232, 201, 99, 0.45);
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
 }
 
 .product-tag.is-top {
@@ -1234,7 +1326,7 @@
     font-family: var(--font-heading);
     font-size: 1.35rem;
     line-height: 1.25;
-    color: #fff8e8;
+    color: var(--heading);
 }
 
 .product-sub {
@@ -1284,7 +1376,7 @@
     padding: 0.65rem 0.8rem;
     border-radius: 12px;
     border: 1px solid var(--gold-line);
-    background: rgba(232, 201, 99, 0.05);
+    background: var(--box-bg);
 }
 
 .price-size {
@@ -1302,7 +1394,7 @@
     font-size: 1.3rem;
     font-weight: 700;
     line-height: 1.3;
-    background: var(--gold-grad);
+    background: var(--gold-grad-text);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
