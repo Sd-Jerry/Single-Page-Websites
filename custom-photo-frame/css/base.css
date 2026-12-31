@@ -13,8 +13,8 @@
     --gold-grad: linear-gradient(135deg, #a67c1f 0%, #e8c963 42%, #f9e7a0 58%, #c9a227 100%);
 
     /* Fonts */
-    --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
-    --font-body: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
 
     /* Layout */
     --container: 1240px;

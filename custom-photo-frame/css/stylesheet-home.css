@@ -179,6 +179,7 @@
 }
 
 .hero-title {
+    letter-spacing: -0.025em;
     margin-bottom: 1.4rem;
     font-family: var(--font-heading);
     font-weight: 700;
@@ -326,6 +327,7 @@
     font-family: var(--font-heading);
     color: var(--muted);
     letter-spacing: 0.08em;
+    white-space: nowrap;
 }
 
 .hero-current {
@@ -462,6 +464,7 @@
 }
 
 .section-title {
+    letter-spacing: -0.02em;
     margin-bottom: 1.5rem;
     font-family: var(--font-heading);
     font-weight: 700;
@@ -805,8 +808,9 @@
 
 .about-sign {
     font-family: var(--font-heading);
-    font-style: italic;
-    font-size: 1.15rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
     color: var(--gold-2);
     opacity: 0.9;
 }
@@ -1008,6 +1012,7 @@
 }
 
 .service-body h3 {
+    letter-spacing: -0.01em;
     margin-bottom: 0.7rem;
     font-family: var(--font-heading);
     font-size: 1.32rem;
@@ -1097,6 +1102,7 @@
 }
 
 .services-cta h3 {
+    letter-spacing: -0.01em;
     margin-bottom: 0.4rem;
     font-family: var(--font-heading);
     font-size: 1.5rem;
@@ -1323,6 +1329,7 @@
 }
 
 .product-name {
+    letter-spacing: -0.01em;
     font-family: var(--font-heading);
     font-size: 1.35rem;
     line-height: 1.25;
